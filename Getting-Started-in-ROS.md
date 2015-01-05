@@ -11,9 +11,33 @@ cd ~/<CATKIN_WS>/src
 git clone https://github.com/ethz-asl/libvisensor.git
 #checkout ROS frontend
 git clone https://github.com/ethz-asl/visensor_node.git
-# make visensor
+# build visensor low-level driver and ROS frontend
 cd ..
 catkin_make
-# add the next line to the .bashrc
-source ~/<CATKIN_WS>/devel/setup.bash
 ```
+Start a roscore in a separate terminal:
+```shell
+roscore
+```
+Assuming that the sensor is powered and connected, you can run the driver as
+```shell
+rosrun visensor_node visensor_node
+```
+If there is an error (most likely failed autodiscovery), please refer to the FAQ.
+
+If the ROS frontend started properly, you can check the image stream using
+```shell
+rosrun image_view image_view image:=/cam0/image_raw
+rosrun image_view image_view image:=/cam1/image_raw
+```
+The IMU stream is at the topic /imu0
+```shell
+rostopic echo /imu0
+```
+We also provide a launch file for the standard ROS stereo pipeline. You can launch the ROS block-matcher using
+```shell
+roslaunch visensor_node dense.launch
+```
+If the disparity output is very noisy, please refer to the FAQ.
+
+The VI-sensor comes preconfigured with standard settings, such as automatic gain and exposure control for example. If you want to change these parameters, you can do this using rqt_configure. This tool allows the fine-grained control of the imaging sensors (e.g. gain-, exposure settings etc.) and the IMU.
