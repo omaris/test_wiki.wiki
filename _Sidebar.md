@@ -1,5 +1,7 @@
 [Home](home)<br>
 
+Getting Started
+---
 [Powering the Sensor](Powering-the-Sensor)<br>
 [Connecting the Sensor](Conecting-the-Sensor)<br>
 [Updating the Sensor Firmware](Updating-the-Sensor-Firmware)<br>
