@@ -10,6 +10,7 @@ ROS Driver
 ---
 [Getting started in ROS](Getting-Started-in-ROS)<br>
 [ROS Topics and Services](ROS-Topics-and-Services)<br>
+[Configuring the Sensor](Configuring-the-sensor)<br>
 [Getting Extrinsic and Intrinsic Calibrations](Getting-Extrinsic-and-Intrinsic-Calibrations)<br>
 
 Standalone Driver
