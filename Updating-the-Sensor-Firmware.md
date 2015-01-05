@@ -1,0 +1,1 @@
+If you receive a Newsletter from us that a new firmware version is available, you can update the sensor using the script from our [visensor_tool repo](https://github.com/skybotix/visensor_tools/tree/master/visensor_update). The Readme in this repo provides detailed instructions on how to update the sensor. 
