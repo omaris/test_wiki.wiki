@@ -1,5 +1,5 @@
 [Home](home)<br>
-[Powering the Sensor](02_powering_the_sensor)<br>
+[Powering the Sensor](Powering-the-Sensor)<br>
 [Installation](installation)<br>
 
 Tools
