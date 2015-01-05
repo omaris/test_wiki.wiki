@@ -1,0 +1,3 @@
+You can either create a standalone executable for accessing the VI-Sensor or you can stream the VI-Sensor output to [ROS (Robotic Operating System)](www.ros.org) using the corresponding ROS-frontend. For the standalone interface, refer to [this](../Interfacing-the-Sensor-From-OpenCV) section.
+
+You can download the ROS frontend and the low-level driver from our github repo into your catkin workspace (for information on how to set up your catkin workspace, please refer to this tutorial).: 
