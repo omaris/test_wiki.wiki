@@ -16,6 +16,7 @@ ROS Driver
 Standalone Driver
 ---
 [Compiling the VI Sensor Driver Standalone (Without ROS)](Interfacing-the-Sensor-From-OpenCV)<br>
+[Setting Sensor Parameters](Setting-Sensor-Parameters)<br>
 [Tutorial: Code Sample for reading data](Tutorial-Reading-VI-Data)<br>
 [Tutorial: Code Sample for changing camera & IMU settings](Tutorial-Change-Settings)<br>
 [Tutorial: Code Sample for performing stereo dense reconstruction](Tutorial-Dense-Reconstruction)<br>
