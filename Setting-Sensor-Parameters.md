@@ -39,6 +39,8 @@ Please find more detailed information about the camera parameters in the [MT9V03
 | `column_flip`              | bool | 0       | 0   | 1     |
 
 ## Triggers
+There are three pins, which can be used as trigger in- or output. All three triggers are handled with one sensor ID. Therefore the parameter strings contains the pin number (expressed as #) to select the desired pin. 
+
 ### Parameter Descriptions
 | parameter                | description                                                                      |
 |--------------------------|----------------------------------------------------------------------------------|
@@ -56,11 +58,13 @@ Please find more detailed information about the camera parameters in the [MT9V03
 | `trigger_#_offset`    | uint |   | 0 | 100000 |
 
 ## LED flashers
+One pin can be used as LED control output. It is designed to synchronize the LED strobes with the cameras to reduce power consumption and heat dissipation problems. The LED power can be controlled by setting the PWM duty cycle. And if needed it can also be configured to run continuously and the VI-Sensor will only generate a configurable PWM signal without breaks between camera exposure. 
+
 ### Parameter Descriptions
 | parameter                | description                                                                      |
 |--------------------------|----------------------------------------------------------------------------------|
 |`strobe`	| Sets the flasher duty cycle, where 100% is 12287. |
-|`strobe_mode`	| Enables flashing only during camera exposure. If disabled flashers will run continualy with selected duty cycle.|
+|`strobe_mode`	| Enables flashing only during camera exposure. If disabled flashers will run continuously with selected duty cycle.|
 
 ### Parameter Ranges and Types
 | parameter                | type | default | min | max   |
