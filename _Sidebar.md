@@ -23,8 +23,8 @@ Standalone Driver
 
 Visual Odometry Frameworks
 ---
-[Running the Visual-Odometry Framework FOVIS](Fovis)<br>
-[Running the Visual-Odometry Framework VISO2](Viso2)<br>
+[Running FOVIS](Fovis)<br>
+[Running VISO2](Viso2)<br>
 
 Sensor Calibration
 ---
@@ -32,5 +32,5 @@ Sensor Calibration
 
 Misc
 ---
-[Accessing The Sensor Inside a Virtual Machine](VM-Support)<br>s
+[Accessing The Sensor Inside a Virtual Machine](VM-Support)<br>
 [FAQ](FAQ)<br>
