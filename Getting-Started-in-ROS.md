@@ -41,3 +41,5 @@ roslaunch visensor_node dense.launch
 If the disparity output is very noisy, please refer to the FAQ.
 
 The VI-sensor comes preconfigured with standard settings, such as automatic gain and exposure control for example. If you want to change these parameters, you can do this using rqt_configure. This tool allows the fine-grained control of the imaging sensors (e.g. gain-, exposure settings etc.) and the IMU.
+
+There is a time-synchronization scheme that estimates the clock offset and skew of the VI-Sensor time to the host PC time. The message timestamps are based on the VI-Sensor time which are transformed into host PC time using the corresponding clock offset and skew. As a consequence, communication delay between the host PC and the VI-Sensor does not affect the message timestamps.
