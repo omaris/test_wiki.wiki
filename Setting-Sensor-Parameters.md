@@ -1,30 +1,59 @@
+The libvisensor API allows to configure the sensors with direct access to certen configuration registers. The API is based on string value interface. The string selects the parameter, which will be set to the selected value.
+
+Example call using the `setSensorConfigParam(...)`function:
+
+```c++
+drv_.setSensorConfigParam(SensorId::CAM0, "coarse_shutter_width", 100);
+```
+
 ## Cameras
+The Aptina MT9V034 image sensors on the VI-Sensor can be configured with a wide range of parameters. Below the parameters supported by the libvisensor API are shortly described. 
+Please find more detailed information about the camera parameters in the [MT9V034 datasheet](link). 
 
-
+### Parameter Descriptions
 | parameter                | description                                                                      |
 |--------------------------|----------------------------------------------------------------------------------|
-| Cameras                  |                                                                                  |
-| aec_enable               | enables the camera internal auto exposure controler.                             |
-| coarse_shutter_width     | If aec_enable is set to false, the fixed exposure time is set by this parameter. |
-| min_coarse_shutter_width | Sets the lower limit for the automatic exposure control range.                   |
-| max_coarse_shutter_width | Sets the upper limit for the automatic exposure control range.                   |
-| aec_low_pass_filter      | The number of frames the camera should use to calculate the auto exposure.       |
-| agc_enable               | enables the camera internal automatic analog gain controler.                     |
-| global_analog_gain       | if agc_enable is set to false this parameters set the analog gain.               |
-| max_analog_gain          | Sets the upper limit for the automatic analog gain control range.                |
-| row_flip                 | enables vertical mirroring on the camera chip (breaks the factory calibration)   |
-| column_flip              | enables horizontal mirroring on the camera chip (breaks the factory calibration) |
+| `aec_enable`               | enables the camera internal auto exposure controler.                             |
+| `coarse_shutter_width`     | If aec_enable is set to false, the fixed exposure time is set by this parameter. |
+| `min_coarse_shutter_width` | Sets the lower limit for the automatic exposure control range.                   |
+| `max_coarse_shutter_width` | Sets the upper limit for the automatic exposure control range.                   |
+| `aec_low_pass_filter`      | The number of frames the camera should use to calculate the auto exposure.       |
+| `agc_enable`               | enables the camera internal automatic analog gain controler.                     |
+| `global_analog_gain`       | if agc_enable is set to false this parameters set the analog gain.               |
+| `max_analog_gain`          | Sets the upper limit for the automatic analog gain control range.                |
+| `row_flip`                 | enables vertical mirroring on the camera chip (breaks the factory calibration)   |
+| `column_flip`              | enables horizontal mirroring on the camera chip (breaks the factory calibration) |
 
+### Parameter Ranges and Types
 | parameter                | type | default | min | max   |
 |--------------------------|------|---------|-----|-------|
-| Cameras                  |      |         |     |       |
-| aec_enable               | bool | 1       | 0   | 1     |
-| coarse_shutter_width     | uint | 480     | 2   | 32765 |
-| min_coarse_shutter_width | uint | 2       | 2   | 32765 |
-| max_coarse_shutter_width | uint | 100     | 2   | 32765 |
-| aec_low_pass_filter      | uint | 0       | 0   | 16    |
-| agc_enable               | bool | 1       | 0   | 1     |
-| global_analog_gain       | uint | 16      | 16  | 64    |
-| max_analog_gain          | uint | 64      | 16  | 64    |
-| row_flip                 | bool | 0       | 0   | 1     |
-| column_flip              | bool | 0       | 0   | 1     |
+| `aec_enable`               | bool | 1       | 0   | 1     |
+| `coarse_shutter_width`     | uint | 480     | 2   | 32765 |
+| `min_coarse_shutter_width` | uint | 2       | 2   | 32765 |
+| `max_coarse_shutter_width` | uint | 100     | 2   | 32765 |
+| `aec_low_pass_filter`      | uint | 0       | 0   | 16    |
+| `agc_enable`               | bool | 1       | 0   | 1     |
+| `global_analog_gain`       | uint | 16      | 16  | 64    |
+| `max_analog_gain`          | uint | 64      | 16  | 64    |
+| `row_flip`                 | bool | 0       | 0   | 1     |
+| `column_flip`              | bool | 0       | 0   | 1     |
+
+## Triggers
+### Parameter Descriptions
+| parameter                | description                                                                      |
+|--------------------------|----------------------------------------------------------------------------------|
+|`enable_trigger_#`	| enables the trigger with ID # ||`trigger_#_direction`	|if set the trigger is used as input. (generates timestamps for each rising signal)|`trigger_#_rate`	|if set as ourput, this defines the frequency the trigger pin is sending a pulse.|`trigger_#_offset`	|set the trigger clock offset in FPGA clock cycles. (100000/s) allows a phase shift between other sensors.|
+
+
+### Parameter Ranges and Types
+| parameter                | type | default | min | max   |
+|--------------------------|------|---------|-----|-------|
+| enable_trigger_# |	bool		0	1trigger_#_direction	bool		0	1trigger_#_rate	uint		0	100000trigger_#_offset	uint		0	100000
+
+## LED flashers
+### Parameter Descriptions
+| parameter                | description                                                                      |
+|--------------------------|----------------------------------------------------------------------------------|
+|`strobe`	| Sets the flasher duty cycle, where 100% is 12287. ||`strobe_mode`	| Enables flashing only during camera exposure. If disabled flashers will run continualy with selected duty cycle.|
+
+### Parameter Ranges and Types
