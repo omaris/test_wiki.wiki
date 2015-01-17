@@ -8,7 +8,7 @@ drv_.setSensorConfigParam(SensorId::CAM0, "coarse_shutter_width", 100);
 
 ## Cameras
 The Aptina MT9V034 image sensors on the VI-Sensor can be configured with a wide range of parameters. Below the parameters supported by the libvisensor API are shortly described. 
-Please find more detailed information about the camera parameters in the [MT9V034 datasheet](link). 
+Please find more detailed information about the camera parameters in the [MT9V034 datasheet](http://www.aptina.com/assets/downloadDocument.do?id=406). 
 
 ### Parameter Descriptions
 | parameter                | description                                                                      |
@@ -42,18 +42,28 @@ Please find more detailed information about the camera parameters in the [MT9V03
 ### Parameter Descriptions
 | parameter                | description                                                                      |
 |--------------------------|----------------------------------------------------------------------------------|
-|`enable_trigger_#`	| enables the trigger with ID # ||`trigger_#_direction`	|if set the trigger is used as input. (generates timestamps for each rising signal)|`trigger_#_rate`	|if set as ourput, this defines the frequency the trigger pin is sending a pulse.|`trigger_#_offset`	|set the trigger clock offset in FPGA clock cycles. (100000/s) allows a phase shift between other sensors.|
+|`enable_trigger_#`	| enables the trigger with ID # |
+|`trigger_#_direction`	|if set the trigger is used as input. (generates timestamps for each rising signal)|
+|`trigger_#_rate`	|if set as ourput, this defines the frequency the trigger pin is sending a pulse.|
+|`trigger_#_offset`	|set the trigger clock offset in FPGA clock cycles. (100000/s) allows a phase shift between other sensors.|
 
 
 ### Parameter Ranges and Types
 | parameter                | type | default | min | max   |
 |--------------------------|------|---------|-----|-------|
-| enable_trigger_# |	bool		0	1trigger_#_direction	bool		0	1trigger_#_rate	uint		0	100000trigger_#_offset	uint		0	100000
+| `trigger_#_direction` | bool |   | 0 | 1      |
+| `trigger_#_rate`      | uint |   | 0 | 100000 |
+| `trigger_#_offset`    | uint |   | 0 | 100000 |
 
 ## LED flashers
 ### Parameter Descriptions
 | parameter                | description                                                                      |
 |--------------------------|----------------------------------------------------------------------------------|
-|`strobe`	| Sets the flasher duty cycle, where 100% is 12287. ||`strobe_mode`	| Enables flashing only during camera exposure. If disabled flashers will run continualy with selected duty cycle.|
+|`strobe`	| Sets the flasher duty cycle, where 100% is 12287. |
+|`strobe_mode`	| Enables flashing only during camera exposure. If disabled flashers will run continualy with selected duty cycle.|
 
 ### Parameter Ranges and Types
+| parameter                | type | default | min | max   |
+|--------------------------|------|---------|-----|-------|
+| strobe      | uint | 2 | 0 | 12287 |
+| strobe_mode | bool | 1 | 0 | 1     |
