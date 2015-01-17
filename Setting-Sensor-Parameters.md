@@ -1,4 +1,4 @@
-The libvisensor API allows to configure the sensors with direct access to certen configuration registers. The API is based on string value interface. The string selects the parameter, which will be set to the selected value.
+The libvisensor API allows to configure the sensors with direct access to certain configuration registers. The API is based on string value interface. The string selects the parameter, which will be set to the selected value.
 
 Example call using the `setSensorConfigParam(...)`function:
 
@@ -13,12 +13,12 @@ Please find more detailed information about the camera parameters in the [MT9V03
 ### Parameter Descriptions
 | parameter                | description                                                                      |
 |--------------------------|----------------------------------------------------------------------------------|
-| `aec_enable`               | enables the camera internal auto exposure controler.                             |
+| `aec_enable`               | enables the camera internal auto exposure controller.                             |
 | `coarse_shutter_width`     | If aec_enable is set to false, the fixed exposure time is set by this parameter. |
 | `min_coarse_shutter_width` | Sets the lower limit for the automatic exposure control range.                   |
 | `max_coarse_shutter_width` | Sets the upper limit for the automatic exposure control range.                   |
 | `aec_low_pass_filter`      | The number of frames the camera should use to calculate the auto exposure.       |
-| `agc_enable`               | enables the camera internal automatic analog gain controler.                     |
+| `agc_enable`               | enables the camera internal automatic analog gain controller.                     |
 | `global_analog_gain`       | if agc_enable is set to false this parameters set the analog gain.               |
 | `max_analog_gain`          | Sets the upper limit for the automatic analog gain control range.                |
 | `row_flip`                 | enables vertical mirroring on the camera chip (breaks the factory calibration)   |
@@ -46,7 +46,7 @@ There are three pins, which can be used as trigger in- or output. All three trig
 |--------------------------|----------------------------------------------------------------------------------|
 |`enable_trigger_#`	| enables the trigger with ID # |
 |`trigger_#_direction`	|if set the trigger is used as input. (generates timestamps for each rising signal)|
-|`trigger_#_rate`	|if set as ourput, this defines the frequency the trigger pin is sending a pulse.|
+|`trigger_#_rate`	|if set as output, this defines the frequency the trigger pin is sending a pulse.|
 |`trigger_#_offset`	|set the trigger clock offset in FPGA clock cycles. (100000/s) allows a phase shift between other sensors.|
 
 
