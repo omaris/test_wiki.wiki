@@ -18,7 +18,7 @@ You can now run the framework with
 
 ```shell
 roslaunch fovis_ros fovis_stereo.launch
-}}}
+```
 Voila, you should now have a working VO framework running. You can check the feature correspondences with
 
 ```shell
