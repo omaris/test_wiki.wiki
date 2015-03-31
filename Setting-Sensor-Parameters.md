@@ -3,11 +3,42 @@ The libvisensor API allows to configure the sensors with direct access to certai
 Example call using the `setSensorConfigParam(...)`function:
 
 ```c++
+visensor::ViSensorDriver drv_;
 drv_.setSensorConfigParam(SensorId::CAM0, "coarse_shutter_width", 100);
 ```
 
+The individual sensors are interfaced by their corresponding SensorId struct, as defined in the file `libvisensor/include/visensor/visensor_constants.hpp` and displayed below. Please 
+```c++
+namespace SensorId {
+  enum SensorId {
+    CAM0 = 0, // MT9V034 cam0
+    CAM1 = 1, // MT9V034 cam1
+    CAM2 = 2, // MT9V034 cam2
+    CAM3 = 3, // MT9V034 cam3
+    IMU0 = 4, // ADIS 164XX IMU
+    IMU_CAM0 = 5, // Ivensense MPU 9050 on cam0 PCB
+    IMU_CAM1 = 6, // Ivensense MPU 9050 on cam1 PCB
+    IMU_CAM2 = 7, // Ivensense MPU 9050 on cam2 PCB
+    IMU_CAM3 = 8, // Ivensense MPU 9050 on cam3 PCB
+    CORNER_CAM0 = 9, // Experimental
+    CORNER_CAM1 = 10, // Experimental
+    CORNER_CAM2 = 11, // Experimental
+    CORNER_CAM3 = 12, // Experimental
+    DENSE_MATCHER0 = 13, // Experimental
+    EXTERNAL_TRIGGER0 = 14, // Trigger/Interrupt line
+    SENSOR_STATUS = 15, // Experimental
+    SENSOR_CLOCK = 16, // Experimental
+    FLIR0 = 17, // Experimental
+    FLIR1 = 18, // Experimental
+    FLIR2 = 19, // Experimental
+    FLIR3 = 20, // Experimental
+    LED_FLASHER0 = 21, //PWM interface to LED Flasher
+    NOT_SPECIFIED
+  };
+}
+```
 ## Cameras
-The Aptina MT9V034 image sensors on the VI-Sensor can be configured with a wide range of parameters. Below the parameters supported by the libvisensor API are shortly described. 
+The Aptina MT9V034 image sensors on the VI-Sensor can be configured with a wide range of parameters. Below the parameters supported by the libvisensor API are shortly described. The corresponding SensorId is `SensorId::CAMx`where x stands for the camera number (for the stereo camera this is 0 and 1)
 Please find more detailed information about the camera parameters in the [MT9V034 datasheet](http://www.aptina.com/assets/downloadDocument.do?id=406). 
 
 ### Parameter Descriptions
