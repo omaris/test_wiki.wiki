@@ -55,6 +55,7 @@ Please find more detailed information about the camera parameters in the [MT9V03
 | `row_flip`                 | enables vertical mirroring on the camera chip (breaks the factory calibration)   |
 | `column_flip`              | enables horizontal mirroring on the camera chip (breaks the factory calibration) |
 
+Please note that a coarse shutter width of 950 (around 35 ms) is the maximal value that no frame drops occur at 20 Hz image rate. This is due to the fact that the image takes around 14 ms to be transmitted over LVDS to the FPGA and the imager cannot collect a new image while the transmission is still in place when in external trigger mode.
 ### Parameter Ranges and Types
 | parameter                | type | default | min | max   |
 |--------------------------|------|---------|-----|-------|
