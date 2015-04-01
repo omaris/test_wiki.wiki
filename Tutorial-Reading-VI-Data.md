@@ -1,0 +1,45 @@
+```c++
+#include <iostream>
+#include "boost/bind.hpp" 
+#include <visensor/visensor.hpp>
+
+void ImageCallback(visensor::ViFrame::Ptr frame_ptr) {
+
+  //Determine from what camera image is streamed
+  //The struct visensor::ViFrame is defined in libvisensor/include/visensor/visensor_datatypes.hpp
+}
+
+void ImuCallback(boost::shared_ptr<visensor::ViImuMsg> imu_ptr) {
+
+  //Just receive IMU messages from main ADIS IMU
+  //The struct visensor::ViImuMsg is defined in libvisensor/include/visensor/visensor_datatypes.hpp
+}
+
+int main(int argc, char** argv) {
+
+  visensor::ViSensorDriver drv;
+  
+  try {
+    drv.init();
+  } catch (visensor::exceptions::ConnectionException const &ex) {
+    std::cout << ex.what() << "\n";
+    return 1;
+  }
+
+  // set callback for image messages
+  drv.setCameraCallback(boost::bind(ImageCallback, _1));
+
+  // set callback for IMU messages
+  drv.setImuCallback(boost::bind(ImuCallback, _1));
+
+  drv.startAllCameras();
+  drv.startAllImus();
+
+
+  std::cout << "Waiting for user input to end program." << std::endl;
+  char a;
+  std::cin >> a;
+
+  return 0;
+}
+```
