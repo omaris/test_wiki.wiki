@@ -1,3 +1,4 @@
+Below you find a Hello world example that you can use to interface the VI-Sensor.
 ```c++
 #include <iostream>
 #include "boost/bind.hpp" 
@@ -43,4 +44,9 @@ int main(int argc, char** argv) {
 
   return 0;
 }
+```
+
+Once you installed the libvisensor as desribed [here](asd), you can copy paste the source code above into a cpp file and compile it using
+```
+g++ main.cpp -I/usr/local/include/ -l visensor
 ```
