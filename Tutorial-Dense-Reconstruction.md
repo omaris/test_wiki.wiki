@@ -1,0 +1,124 @@
+```c++
+bool ViSensorInterface::computeRectificationMaps(void) {
+  visensor::ViCameraCalibration camera_calibration_0, camera_calibration_1;
+  if (!drv_.getCameraCalibration(idxCam0_, camera_calibration_0))
+    return false;
+  if (!drv_.getCameraCalibration(idxCam1_, camera_calibration_1))
+    return false;
+  int image_width = 752;
+  int image_height = 480;
+  double c0[9];
+  double d0[5];
+  double r0[9];
+  double p0[12];
+  double rot0[9];
+  double t0[3];
+  double c1[9];
+  double d1[5];
+  double r1[9];
+  double p1[12];
+  double rot1[9];
+  double t1[3];
+  double r[9];
+  double t[3];
+
+  d0[0] = camera_calibration_0.dist_coeff[0];
+  d0[1] = camera_calibration_0.dist_coeff[1];
+  d0[2] = camera_calibration_0.dist_coeff[2];
+  d0[3] = camera_calibration_0.dist_coeff[3];
+  d0[4] = 0.0;
+  c0[0] = camera_calibration_0.focal_point[0];
+  c0[1] = 0.0;
+  c0[2] = camera_calibration_0.principal_point[0];
+  c0[3] = 0.0;
+  c0[4] = camera_calibration_0.focal_point[1];
+  c0[5] = camera_calibration_0.principal_point[1];
+  c0[6] = 0.0;
+  c0[7] = 0.0;
+  c0[8] = 1.0;
+  d1[0] = camera_calibration_1.dist_coeff[0];
+  d1[1] = camera_calibration_1.dist_coeff[1];
+  d1[2] = camera_calibration_1.dist_coeff[2];
+  d1[3] = camera_calibration_1.dist_coeff[3];
+  d1[4] = 0.0;
+  c1[0] = camera_calibration_1.focal_point[0];
+  c1[1] = 0.0;
+  c1[2] = camera_calibration_1.principal_point[0];
+  c1[3] = 0.0;
+  c1[4] = camera_calibration_1.focal_point[1];
+  c1[5] = camera_calibration_1.principal_point[1];
+  c1[6] = 0.0;
+  c1[7] = 0.0;
+  c1[8] = 1.0;
+
+  for (int i = 0; i < 9; ++i) {
+    rot0[i] = camera_calibration_0.R[i];
+    rot1[i] = camera_calibration_1.R[i];
+  }
+  for (int i = 0; i < 3; ++i) {
+    t0[i] = camera_calibration_0.t[i];
+    t1[i] = camera_calibration_1.t[i];
+  }
+  Eigen::Map<Eigen::Matrix3d> RR0(rot0);
+  Eigen::Map<Eigen::Vector3d> tt0(t0);
+  Eigen::Map<Eigen::Matrix3d> RR1(rot1);
+  Eigen::Map<Eigen::Vector3d> tt1(t1);
+  Eigen::Matrix4d T0 = Eigen::Matrix4d::Zero();
+  Eigen::Matrix4d T1 = Eigen::Matrix4d::Zero();
+  T0.block<3, 3>(0, 0) = RR0;
+  T0.block<3, 1>(0, 3) = tt0;
+  T0(3, 3) = 1.0;
+  T1.block<3, 3>(0, 0) = RR1;
+  T1.block<3, 1>(0, 3) = tt1;
+  T1(3, 3) = 1.0;
+  Eigen::Matrix4d T_rel = Eigen::Matrix4d::Zero();
+  T_rel = T1 * T0.inverse();
+  Eigen::Map<Eigen::Matrix3d> R_rel(r);
+  Eigen::Map<Eigen::Vector3d> t_rel(t);
+  R_rel = T_rel.block<3, 3>(0, 0);
+  t_rel << T_rel(0, 3), T_rel(1, 3), T_rel(2, 3);
+  double r_temp[9];
+  r_temp[0] = R_rel(0, 0);
+  r_temp[1] = R_rel(0, 1);
+  r_temp[2] = R_rel(0, 2);
+  r_temp[3] = R_rel(1, 0);
+  r_temp[4] = R_rel(1, 1);
+  r_temp[5] = R_rel(1, 2);
+  r_temp[6] = R_rel(2, 0);
+  r_temp[7] = R_rel(2, 1);
+  r_temp[8] = R_rel(2, 2);
+
+  //cv::Mat wrapped(rows, cols, CV_32FC1, external_mem, CV_AUTOSTEP);
+  cv::Mat C0(3, 3, CV_64FC1, c0, 3 * sizeof(double));
+  cv::Mat D0(5, 1, CV_64FC1, d0, 1 * sizeof(double));
+  cv::Mat R0(3, 3, CV_64FC1, r0, 3 * sizeof(double));
+  cv::Mat P0(3, 4, CV_64FC1, p0, 4 * sizeof(double));
+
+  cv::Mat C1(3, 3, CV_64FC1, c1, 3 * sizeof(double));
+  cv::Mat D1(5, 1, CV_64FC1, d1, 1 * sizeof(double));
+  cv::Mat R1(3, 3, CV_64FC1, r1, 3 * sizeof(double));
+  cv::Mat P1(3, 4, CV_64FC1, p1, 4 * sizeof(double));
+
+  cv::Mat R(3, 3, CV_64FC1, r_temp, 3 * sizeof(double));
+
+  cv::Mat T(3, 1, CV_64FC1, t, 1 * sizeof(double));
+
+  cv::Size img_size(image_width, image_height);
+
+  cv::Rect roi1, roi2;
+  cv::Mat Q;
+
+  cv::stereoRectify(C0, D0, C1, D1, img_size, R, T, R0, R1, P0, P1, Q, cv::CALIB_ZERO_DISPARITY, 0,
+                    img_size, &roi1, &roi2);
+
+
+  cv::initUndistortRectifyMap(C0, D0, R0, P0, img_size, CV_16SC2, map00_, map01_);
+  cv::initUndistortRectifyMap(C1, D1, R1, P1, img_size, CV_16SC2, map10_, map11_);
+
+  computed_rectification_map_ = true;
+  return true;
+}
+```
+```c++
+
+```
