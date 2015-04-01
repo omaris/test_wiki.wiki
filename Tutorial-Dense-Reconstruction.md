@@ -160,5 +160,9 @@ void ViSensorInterface::process_data() {
   cv::namedWindow("disparity", CV_WINDOW_AUTOSIZE);
   cv::imshow("disparity", disp8);
   cv::waitKey(1);
+
+  //We dont need the frames anymore, lets drop them
+  frameQueue[idxCam0_].pop_front();
+  frameQueue[idxCam1_].pop_front();
 }
 ```
