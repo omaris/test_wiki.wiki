@@ -51,7 +51,7 @@ int main(int argc, char** argv) {
 }
 ```
 
-Once you installed the libvisensor as desribed [here](asd), you can copy paste the source code above into a cpp file and compile it using
+Once you installed the libvisensor as desribed [here](Compiling-the-VI-Sensor-Driver-Standalone), you can copy paste the source code above into a cpp file and compile it using
 ```
 g++ main.cpp -I/usr/local/include/ -l visensor
 ```
