@@ -29,6 +29,8 @@ int main(int argc, char** argv) {
     return 1;
   }
 
+  std::cout << "Opened VI-Sensor" << std::endl;
+
   // set callback for image messages
   drv.setCameraCallback(boost::bind(ImageCallback, _1));
 
