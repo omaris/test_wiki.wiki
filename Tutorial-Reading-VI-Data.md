@@ -8,12 +8,14 @@ void ImageCallback(visensor::ViFrame::Ptr frame_ptr) {
 
   // The struct visensor::ViFrame is defined in 
   // libvisensor/include/visensor/visensor_datatypes.hpp
+  std::cout << "Received image msg" << std::endl; 
 }
 
 void ImuCallback(boost::shared_ptr<visensor::ViImuMsg> imu_ptr) {
 
   // The struct visensor::ViImuMsg is defined in 
   // libvisensor/include/visensor/visensor_datatypes.hpp
+  std::cout << "Received IMU msg" << std::endl; 
 }
 
 int main(int argc, char** argv) {
@@ -35,6 +37,9 @@ int main(int argc, char** argv) {
 
   drv.startAllCameras();
   drv.startAllImus();
+
+  //Setting camera parameter
+  drv.setSensorConfigParam(visensor::SensorId::CAM0, "coarse_shutter_width", 600);
 
   std::cout << "Waiting for user input to end program." << std::endl;
   char a;
