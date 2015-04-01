@@ -1,6 +1,9 @@
 The VI-Sensor stores the intrinsic and extrinsic calibration data of the cameras as well as the IMU. The calibration data can be used for stereo reconstruction. We are using the openCV library which already provides a [sample program](https://github.com/Itseez/opencv/blob/master/samples/cpp/stereo_match.cpp) for a rectification and block-matching pipeline. We provide such a sample program based on the libvisensor library and openCV in [this repo](https://github.com/skybotix/visensor_sample_applications). 
 
-In the ```vi_sensor_stereo_block_matcher``` example in this repo, In a first step, 
+In the ```vi_sensor_stereo_block_matcher``` example in this repo, you find a ready-to-use code to perform dense reconstruction based on the image stream and the calibration from the VI-Sensor. 
+
+To perform stereo reconstruction, the images are required to be rectified. To this end, we read the camera calibration from the VI-Sensor and compute the rectification mapping. In the file ``` vi_sensor_interface.cpp ```, we define the following function to compute this:
+
 ```c++
 bool ViSensorInterface::computeRectificationMaps(void) {
   visensor::ViCameraCalibration camera_calibration_0, camera_calibration_1;
