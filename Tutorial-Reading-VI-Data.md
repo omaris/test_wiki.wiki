@@ -1,4 +1,4 @@
-Below you find a Hello world example that you can use to interface the VI-Sensor.
+Below you find a self-explanatory "Hello World" example that you can use to interface the VI-Sensor.
 ```c++
 #include <iostream>
 #include "boost/bind.hpp" 
@@ -50,3 +50,4 @@ Once you installed the libvisensor as desribed [here](asd), you can copy paste t
 ```
 g++ main.cpp -I/usr/local/include/ -l visensor
 ```
+A slightly more complex example which also displays the incoming images using openCV is found in [this github repo](https://github.com/skybotix/visensor_sample_applications).
