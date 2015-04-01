@@ -37,6 +37,8 @@ namespace SensorId {
   };
 }
 ```
+
+A sample program that interfaces the VI-Sensor and sets a camera parameter can be found [here](Tutorial-Reading-VI-Data).
 ## Cameras
 The Aptina MT9V034 image sensors on the VI-Sensor can be configured with a wide range of parameters. Below the parameters supported by the libvisensor API are shortly described. The corresponding SensorId is `SensorId::CAMx` where x stands for the camera number (for the stereo camera this is 0 and 1).
 Please find more detailed information about the camera parameters in the [MT9V034 datasheet](http://www.aptina.com/assets/downloadDocument.do?id=406). 
