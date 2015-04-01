@@ -5,14 +5,16 @@
 
 void ImageCallback(visensor::ViFrame::Ptr frame_ptr) {
 
-  //Determine from what camera image is streamed
-  //The struct visensor::ViFrame is defined in libvisensor/include/visensor/visensor_datatypes.hpp
+  // Determine from what camera image is streamed
+  // The struct visensor::ViFrame is defined in 
+  // libvisensor/include/visensor/visensor_datatypes.hpp
 }
 
 void ImuCallback(boost::shared_ptr<visensor::ViImuMsg> imu_ptr) {
 
-  //Just receive IMU messages from main ADIS IMU
-  //The struct visensor::ViImuMsg is defined in libvisensor/include/visensor/visensor_datatypes.hpp
+  // Just receive IMU messages from main ADIS IMU
+  // The struct visensor::ViImuMsg is defined in 
+  // libvisensor/include/visensor/visensor_datatypes.hpp
 }
 
 int main(int argc, char** argv) {
