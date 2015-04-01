@@ -37,7 +37,6 @@ int main(int argc, char** argv) {
   drv.startAllCameras();
   drv.startAllImus();
 
-
   std::cout << "Waiting for user input to end program." << std::endl;
   char a;
   std::cin >> a;
