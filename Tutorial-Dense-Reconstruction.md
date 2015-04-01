@@ -125,6 +125,40 @@ bool ViSensorInterface::computeRectificationMaps(void) {
   return true;
 }
 ```
+
+Once we compute the rectification mapping, and have a time-synchronized stereo image pair, we can rectify and densify images. This is done in the ```process_data()``` function  in the file ```vi_sensor_interface.cpp ```
 ```c++
 
+void ViSensorInterface::process_data() {
+
+  //Syncing image streams
+
+  //If we arrive here, both queues have synced timestamps
+  visensor::ViFrame::Ptr frame0 = frameQueue[idxCam0_].front();
+  visensor::ViFrame::Ptr frame1 = frameQueue[idxCam1_].front();
+
+  if (!computed_rectification_map_)
+    computeRectificationMaps();
+
+  cv::Mat img0, img1;
+  img0.create(frame0->height, frame0->width, CV_8UC1);
+  img0.data = frame0->getImageRawPtr();
+
+  img1.create(frame1->height, frame1->width, CV_8UC1);
+  img1.data = frame1->getImageRawPtr();
+
+  cv::Mat img0rect, img1rect;
+  cv::remap(img0, img0rect, map00_, map01_, cv::INTER_LINEAR);
+  cv::remap(img1, img1rect, map10_, map11_, cv::INTER_LINEAR);
+
+  cv::namedWindow("img_rect_cam0", CV_WINDOW_AUTOSIZE);
+  cv::imshow("img_rect_cam0", img0rect);
+
+  cv::Mat disp, disp8;
+  bm_(img0rect, img1rect, disp);
+  disp.convertTo(disp8, CV_8U);
+  cv::namedWindow("disparity", CV_WINDOW_AUTOSIZE);
+  cv::imshow("disparity", disp8);
+  cv::waitKey(1);
+}
 ```
